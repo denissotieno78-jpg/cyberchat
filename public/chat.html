@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberChat Room</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Matrix Animation Left Side -->
+  <div class="matrix-side matrix-left"></div>
+  
+  <!-- Matrix Animation Right Side -->
+  <div class="matrix-side matrix-right"></div>
+  
+  <!-- Floating Bubbles Container -->
+  <div class="bubbles-container"></div>
+
+  <!-- Matrix Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="terminal chat-terminal">
+    <div class="chat-header">
+      <div class="room-info">
+        <h2><i class="fas fa-comments"></i> <span id="roomLabel">SECURE CHANNEL</span></h2>
+        <p class="room-code" id="roomCodeDisplay">INITIALIZING...</p>
+      </div>
+      <button onclick="leaveRoom()" class="leave-btn" title="Abort Mission">
+        <i class="fas fa-sign-out-alt"></i> [ ABORT ]
+      </button>
+    </div>
+
+    <div class="user-status" id="userStatus">
+      <span><i class="fas fa-users"></i> OPERATIVES: <strong id="userCount">1</strong></span>
+      <span class="encryption-status">
+        <i class="fas fa-lock"></i> E2E ENCRYPTION: <span class="secure">ACTIVE</span>
+      </span>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+      <div class="system-message">
+        <i class="fas fa-shield-alt"></i> Secure channel established
+      </div>
+      <div class="system-message">
+        <i class="fas fa-key"></i> End-to-end encryption activated
+      </div>
+      <div class="system-message">
+        <i class="fas fa-user-secret"></i> Welcome to the secure channel
+      </div>
+    </div>
+
+    <div class="message-input-area">
+      <input type="text" id="messageInput" placeholder="[ ENTER ENCRYPTED MESSAGE ]" 
+             onkeypress="if(event.key=='Enter') sendMessage()" autocomplete="off">
+      <button onclick="sendMessage()" id="sendBtn">
+        <i class="fas fa-paper-plane"></i> [ TRANSMIT ]
+      </button>
+    </div>
+
+    <div class="chat-controls">
+      <button onclick="clearChat()" class="control-btn" title="Wipe local cache">
+        <i class="fas fa-trash"></i> WIPE
+      </button>
+      <button onclick="copyRoomLink()" class="control-btn" title="Copy access codes">
+        <i class="fas fa-link"></i> CODES
+      </button>
+      <button onclick="toggleEncryption()" class="control-btn" title="Toggle encryption view">
+        <i class="fas fa-key"></i> ENCRYPT
+      </button>
+    </div>
+
+    <div class="privacy-footer">
+      <p><i class="fas fa-exclamation-circle"></i> 
+        This channel is ephemeral. Closing terminates all connections. No logs remain.
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="matrix.js"></script>
+  <script src="bubbles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

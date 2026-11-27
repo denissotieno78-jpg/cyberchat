@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>CyberChat Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Matrix Animation Left Side -->
+  <div class="matrix-side matrix-left"></div>
+  
+  <!-- Matrix Animation Right Side -->
+  <div class="matrix-side matrix-right"></div>
+  
+  <!-- Floating Bubbles Container -->
+  <div class="bubbles-container"></div>
+
+  <!-- Matrix Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="terminal">
+    <div class="logo">
+      <div class="glowing-icon">
+        <i class="fas fa-user-secret"></i>
+      </div>
+      <h1 class="glow">CyberChat Terminal</h1>
+      <div class="scan-line"></div>
+    </div>
+
+    <p class="tagline">
+      <span class="blink">⚠️</span> PRIVATE • SECURE • UNTRACEABLE <span class="blink">⚠️</span>
+    </p>
+
+    <div class="instruction-box">
+      <h3><i class="fas fa-exclamation-triangle"></i> SECURITY PROTOCOLS</h3>
+      <div class="protocol-list">
+        <p><i class="fas fa-ban"></i> No accounts. No identity storage. No recovery.</p>
+        <p><i class="fas fa-server"></i> Messages encrypted end-to-end</p>
+        <p><i class="fas fa-clock"></i> Rooms auto-delete after 24 hours</p>
+        <p><i class="fas fa-fire"></i> No message persistence on servers</p>
+      </div>
+    </div>
+
+    <div class="warning-box critical">
+      <h3><i class="fas fa-shield-alt"></i> MAXIMUM ANONYMITY REQUIREMENTS</h3>
+      <ul>
+        <li><i class="fas fa-tor"></i> Use <strong>Tor Browser</strong> for strongest anonymity</li>
+        <li><i class="fas fa-user-ninja"></i> Enable a <strong>trusted VPN</strong> before connecting</li>
+        <li><i class="fas fa-eraser"></i> Clear cookies/local storage after each session</li>
+        <li><i class="fas fa-fingerprint"></i> Disable JavaScript fingerprinting in browser settings</li>
+        <li><i class="fas fa-wifi-slash"></i> Avoid public WiFi - use mobile data when possible</li>
+        <li><i class="fas fa-mask"></i> Never share personal information in chats</li>
+      </ul>
+      <p class="small-note">Note: Browser fingerprinting may still identify your device.</p>
+    </div>
+
+    <div class="disclaimer">
+      <p><i class="fas fa-radiation"></i> This service does not log IP addresses, metadata, or connection timestamps.</p>
+      <p><i class="fas fa-ghost"></i> Your presence is ephemeral - like a ghost in the machine.</p>
+    </div>
+
+    <button onclick="enterTerminal()" class="glow-btn pulse">
+      <i class="fas fa-terminal"></i> [ ACCESS TERMINAL ]
+    </button>
+
+    <div class="footer">
+      <div class="status-indicator">
+        <span class="dot online"></span>
+        <span>ENCRYPTION: ACTIVE</span>
+        <span class="dot secure"></span>
+        <span>CONNECTION: SECURE</span>
+      </div>
+      <p class="small">v2.1 • Messages vanish like whispers in the void</p>
+      <p class="crypto-status" id="cryptoStatus">
+        <i class="fas fa-key"></i> CryptoJS: <span class="loading">Initializing...</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="matrix.js"></script>
+  <script src="bubbles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

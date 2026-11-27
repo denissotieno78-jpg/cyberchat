@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Access | CyberChat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Matrix Animation Left Side -->
+  <div class="matrix-side matrix-left"></div>
+  
+  <!-- Matrix Animation Right Side -->
+  <div class="matrix-side matrix-right"></div>
+  
+  <!-- Floating Bubbles Container -->
+  <div class="bubbles-container"></div>
+
+  <!-- Matrix Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="terminal">
+    <button onclick="goBack()" class="back-btn">
+      <i class="fas fa-arrow-left"></i> [ RETURN TO MAINFRAME ]
+    </button>
+
+    <div class="logo">
+      <h2 class="glow">🛡️ ACCESS CONTROL PANEL</h2>
+      <div class="scan-line"></div>
+    </div>
+
+    <div class="warning-box">
+      <h3><i class="fas fa-user-secret"></i> TEMPORARY IDENTITY</h3>
+      <div class="input-group">
+        <label for="nickname"><i class="fas fa-user-ninja"></i> OPERATIVE CODENAME</label>
+        <input type="text" id="nickname" placeholder="e.g., GHOST_PROTOCOL" maxlength="20" 
+               autocomplete="off" spellcheck="false">
+        <p class="hint">This identity exists only for this session</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3><i class="fas fa-plus-circle"></i> CREATE NEW SAFEHOUSE</h3>
+      <p class="hint">Generate a secure, encrypted communication channel</p>
+      <button onclick="createRoom()" id="createBtn" class="action-btn">
+        <i class="fas fa-shield-alt"></i> [ GENERATE SAFEHOUSE ]
+      </button>
+    </div>
+
+    <div class="divider">
+      <span>║ OR ║</span>
+    </div>
+
+    <div class="section">
+      <h3><i class="fas fa-key"></i> ACCESS EXISTING SAFEHOUSE</h3>
+      <div class="input-group">
+        <label for="roomCode"><i class="fas fa-door-closed"></i> SAFEHOUSE ACCESS CODE</label>
+        <input type="text" id="roomCode" placeholder="e.g., X3_8@A$zL9*k2" 
+               autocomplete="off" spellcheck="false">
+        <p class="hint">Format: Complex code with letters, numbers, symbols</p>
+      </div>
+      <button onclick="joinRoom()" id="joinBtn" class="action-btn">
+        <i class="fas fa-sign-in-alt"></i> [ REQUEST ACCESS ]
+      </button>
+    </div>
+
+    <div id="message" class="message-box"></div>
+
+    <div class="info-box">
+      <h4><i class="fas fa-info-circle"></i> OPERATIONAL NOTES</h4>
+      <p>✓ Each safehouse has unique encryption keys</p>
+      <p>✓ Safehouses auto-destruct after 24 hours</p>
+      <p>✓ Maximum 20 operatives per safehouse</p>
+      <p>✓ No logs, no metadata, no traces</p>
+    </div>
+
+    <div class="disclaimer">
+      <p><i class="fas fa-exclamation-triangle"></i> Remember: Operational security is your responsibility.</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="matrix.js"></script>
+  <script src="bubbles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
